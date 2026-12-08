@@ -1,0 +1,343 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Perturbative duality of deformed Nahm sums\\and the limits of low-order modularity tests}
+
+\author{Jouni Helminen\thanks{Independent Researcher. Email: \texttt{jouni@helminen.co}}}
+\date{December 8, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the general rank-$r$ deformed and shifted Nahm $q$-hypergeometric series
+\[
+F_{A,\mathbf{B}}(\mathbf{a};\,x) \;=\; \sum_{\mathbf{n}\in\mathbb{Z}_{\ge 0}^r}
+\frac{\mathbf{a}^{\mathbf{n}}\,q^{\frac{1}{2}\mathbf{n}^{\!\top} A\mathbf{n} + \mathbf{B}^{\!\top}\mathbf{n}}}
+{(q;\,q)_{n_1}\cdots (q;\,q)_{n_r}},
+\qquad q = e^{-x}\;(x\to 0^+),
+\]
+inspired by the rank-one sums on page~365 of Ramanujan's Third Notebook. At the positive saddle for real positive-definite $A$, we conjugate the difference equations to those for $A^{-1}$ and determine the normalization at every loop order. The identities extend rationally to regular complex saddles. In rank one with zero shift we certify the sign of the second logarithmic coefficient on the entire range $A>0$. With a variable real shift we certify an extra common zero of the second and third coefficients at $A\simeq0.13387174$ where the fourth is nonzero. A coupled rational rank-two example also passes the second-order test. For the deformed Rogers--Ramanujan sum we compute the action difference of two saddle branches at $a=1$.
+\end{abstract}
+
+\section{Introduction and Main Results}
+On page~365 of his Third Notebook~\cite{RamanujanNB3}, Ramanujan studied the $x\to 0^+$ asymptotics of the deformed $q$-hypergeometric sums
+\[
+F_1(a;\,x) = \sum_{n=0}^{\infty}\frac{a^n e^{-n^2 x/2}}{(e^{-x};\,e^{-x})_n},
+\qquad
+F_2(a;\,x) = \sum_{n=0}^{\infty}\frac{a^n e^{-n^2 x}}{(e^{-x};\,e^{-x})_n},
+\]
+leaving an explicit handwritten ``$?$'' on the asymptotic series at $a>0$. Setting $a=1$ recovers Euler's modular product $(-q^{1/2};q)_\infty$ (for $A=1$) and the Rogers--Ramanujan modular function $G(q)$ (for $A=2$), two of the seven rank-$1$ modular examples after the appropriate $q^C$ normalization~\cite{Zagier2007,VlasenkoZwegers2011}.
+
+Zagier~\cite[\S II.3B(f), Eq.~(38)]{Zagier2007} observed an asymptotic relation at $q=1$ under the duality transformation
+\begin{equation}\label{eq:zagier-dual}
+(A,\mathbf{B},C)\longmapsto
+\left(A^{-1},\,A^{-1}\mathbf{B},\,\tfrac12 \mathbf{B}^{\!\top}A^{-1}\mathbf{B}-\tfrac{r}{24}-C\right),
+\end{equation}
+and conjectured that modular triples should be preserved by~\eqref{eq:zagier-dual}.
+Wang~\cite{Wang} (in rank four) and Cao and Wang~\cite{CaoWang2024} (in rank three) exhibited modular triples whose duals fail to be modular.
+We study what~\eqref{eq:zagier-dual} preserves unconditionally in the local perturbative expansion at $q=1$.
+Vlasenko and Zwegers~\cite{VlasenkoZwegers2011}, Garoufalidis and Zagier~\cite{GZ}, and Calegari, Garoufalidis, and Zagier~\cite{CGZ2023}
+developed the Gaussian asymptotic and Bloch-group framework for Nahm sums.
+In rank two, Hakimoglu-Brown~\cite[Proposition~19.1]{HB} establishes exact coefficient transport through fifth order for a four-generator rational transformation group $\langle S, I, T_1, J\rangle$---comprising coordinate exchange~$S$, matrix inversion~$I$, a partial pivot~$T_1$, and direct reflection~$J$---by explicit symbolic polynomial substitution.
+Here, introducing independent fugacities $\mathbf{a}$ yields a conceptual Weyl-operator conjugation proof of $I$-duality at arbitrary rank $r\ge 1$, arbitrary loop order $k\ge 1$, and arbitrary shift~$\mathbf{B}$ (extending the operator method to the partial pivot~$T_1$ and reflection~$J$ at general rank remains an attractive open question).
+
+\section{Duality of the logarithmic saddle coefficients}
+
+Begin with real symmetric positive-definite $A$, real $u,B$,
+$\mathbf{a}=\exp(u)$ componentwise, and $x>0$. Define
+\begin{equation}\label{eq:rank-r-nahm}
+F_{A,\mathbf{B}}(\mathbf{a};\,x) \;=\; \sum_{\mathbf{n}\in\mathbb{Z}_{\ge 0}^r}
+\frac{\prod_{i=1}^r a_i^{n_i}\,q^{\frac{1}{2}\mathbf{n}^{\!\top} A\mathbf{n} + \mathbf{B}^{\!\top}\mathbf{n}}}
+{\prod_{i=1}^r (q;\,q)_{n_i}}.
+\end{equation}
+Its formal WKB logarithm as $x\to 0^+$ around the saddle $\mathbf{y}=(y_1,\dots,y_r)$ defined by
+\begin{equation}\label{eq:saddle-eq}
+1 - y_i \;=\; a_i \prod_{j=1}^r y_j^{A_{ij}} \qquad (i=1,\dots,r),
+\qquad y_i = e^{-\partial_{u_i} S_{-1}(\mathbf{u})},
+\end{equation}
+takes the form
+\begin{equation}\label{eq:wkb-ansatz}
+\log F_{A,\mathbf{B}}(e^{\mathbf{u}};\,x) \;\sim\;
+\frac{1}{x}S_{-1}(\mathbf{y};\,A) + S_0(\mathbf{y};\,A,\mathbf{B}) + \sum_{k=1}^{\infty} S_k(\mathbf{y};\,A,\mathbf{B})\,x^k,
+\end{equation}
+where $S_k$ are log coefficients of the positive saddle. Their normalization is justified below.
+
+\begin{theorem}[All-Rank, All-Loop Shifted Nahm Duality]\label{thm:all-rank-duality}
+For every rank $r\ge 1$, every symmetric invertible matrix $A\in\mathrm{GL}_r(\mathbb{C})$, every shift vector $\mathbf{B}\in\mathbb{C}^r$, and every saddle with $y_i\ne0,1$ away from the discriminant locus $\det(A + \operatorname{diag}(y_i/(1-y_i)))=0$, the perturbative loop functions $S_k(\mathbf{y};A,\mathbf{B})$ satisfy the exact all-orders duality identities:
+\begin{align}
+S_1(\mathbf{y};\,A,\mathbf{B}) + S_1\!\left(\mathbf{1}-\mathbf{y};\,A^{-1},\,+A^{-1}\mathbf{B}\right)
+&\;\equiv\; -\frac{r}{24} + \frac{1}{2}\,\mathbf{B}^{\!\top}A^{-1}\mathbf{B}, \label{eq:duality-s1}\\
+S_k\!\left(\mathbf{1}-\mathbf{y};\,A^{-1},\,+A^{-1}\mathbf{B}\right)
+&\;\equiv\; (-1)^k\,S_k(\mathbf{y};\,A,\mathbf{B}) \qquad (\forall\,k\ge 2). \label{eq:duality-sk}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Splitting $1=(1-q^{n_i})+q^{n_i}$ in~\eqref{eq:rank-r-nahm} and shifting $n_i\mapsto n_i+1$ yields $r$ simultaneous exact $q$-difference equations:
+\begin{equation}\label{eq:qdiff}
+F_{A,\mathbf{B}}(\mathbf{a};\,q) - F_{A,\mathbf{B}}(a_1,\dots,q a_i,\dots,a_r;\,q)
+\;=\; a_i\,q^{\frac{1}{2}A_{ii}+B_i}\,F_{A,\mathbf{B}}(q^{A_{i1}}a_1,\dots,q^{A_{ir}}a_r;\,q).
+\end{equation}
+Introduce the canonical Heisenberg generators $\hat{q}_i = u_i$ and $\hat{p}_i = -x\,\partial_{u_i}$ with $[\hat{p}_i,\hat{q}_j] = -x\,\delta_{ij}$, so $\hat{U}_i = e^{\hat{q}_i}$ multiplies by $a_i$, $\hat{V}_i = e^{\hat{p}_i}$ shifts $a_i\mapsto q a_i$, and $\hat{V}_i\hat{U}_j = q^{\delta_{ij}}\hat{U}_j\hat{V}_i$. Define
+\[
+\hat{X}_i := e^{\hat{p}_i} = \hat{V}_i,
+\qquad
+\hat{Y}_i := \exp\!\left(\hat{q}_i + \sum_{j=1}^r A_{ij}\hat{p}_j - B_i x\right).
+\]
+By Baker--Campbell--Hausdorff, since $[\hat{q}_i, A_{ii}\hat{p}_i] = +A_{ii} x$, we have
+\[
+\hat{Y}_i \;=\; e^{-\frac{1}{2}[\hat{q}_i, A_{ii}\hat{p}_i]}\,e^{-B_i x}\,\hat{U}_i \prod_{j=1}^r \hat{V}_j^{A_{ij}}
+\;=\; q^{\frac{1}{2}A_{ii}+B_i}\,\hat{U}_i\prod_{j=1}^r \hat{V}_j^{A_{ij}},
+\]
+with \emph{zero} diagonal anomaly in any rank $r$. Hence~\eqref{eq:qdiff} is identically the system
+\begin{equation}\label{eq:weyl-sys}
+\left(1 - \hat{X}_i - \hat{Y}_i\right) F_{A,\mathbf{B}} \;=\; 0 \qquad (i=1,\dots,r).
+\end{equation}
+With these definitions $\hat X_i\hat Y_j=q^{\delta_{ij}}\hat Y_j\hat X_i$,
+and the $\hat Y_i$ commute by symmetry of $A$. Put $D=A^{-1}$ and $u'=-Du$.
+On formal saddle expansions define
+\[
+ (\mathcal T f)(u)=\exp\!\left(\frac{u^\top D u}{2x}-u^\top D B\right) f(-Du;-x).
+\]
+Shifting $u$ by $-xe_i$ multiplies the gauge factor by
+$\exp(u'_i+x(D_{ii}/2+(DB)_i))$ and shifts $u'$ by $xDe_i$.
+Shifting $u$ by $-xAe_i$ multiplies the gauge by
+$\exp(-u_i+x(A_{ii}/2+B_i))$ and shifts $u'$ by $xe_i$.
+Thus $\mathcal T$ exchanges the two operators exactly. Evaluation at $-x$
+means substitution in a formal expansion. The dual saddle is $1-y$ by
+\eqref{eq:saddle-eq}. The leading action gradient after conjugation is
+$D(u-\log(1-y))=-\log y$.
+
+Two formal solutions with the same leading gradient have logarithms that
+differ by $u$-independent constants, order by order. Remove the lower constants
+from their log ratio. If its next term is $x^k h(u)$, expanding the shifted
+ratios one order further gives
+\[
+ [\operatorname{diag}(y)+\operatorname{diag}(1-y)A]\nabla h=0 .
+\]
+After factoring $\operatorname{diag}(1-y)$ the remaining matrix is positive
+definite. The positive saddle is unique: the phase in $t_i=xn_i$ is strictly
+concave with negative Hessian $A+\operatorname{diag}(y_i/(1-y_i))$ at
+$t_i=-\log y_i$. The inward derivative at a zero coordinate is positive
+infinite and the quadratic part gives decay at infinity.
+
+To fix the constants, first take each coefficient at fixed positive saddle,
+then move the saddle. Write
+$(q;q)_{n_i}^{-1}=(q^{n_i+1};q)_\infty/(q;q)_\infty$. The tail logarithm
+is $-\sum_{m\ge1}e^{-mt_i}/[m(e^{mx}-1)]$. Its Bernoulli expansion gives the
+local Gaussian expansion of~\cite{VlasenkoZwegers2011,GZ}; adding $u^\top t$
+to the phase only moves the saddle. Each coefficient is a finite contraction
+using the inverse Hessian. As all $y_i\to0$, the tail terms and their derivatives
+tend to zero. The remaining Gaussian has precision $A$ and linear tilt
+$-B^\top t$. Completing the square contributes $xB^\top DB/2$ beyond order
+zero, and the eta factor contributes $-rx/24$. The higher coefficients vanish
+in this limit.
+
+At the other endpoint take $y_i=1-h$ with $h\downarrow0$. All fugacities
+then tend to zero. For small fugacities the exact Fourier representation is
+\[
+ F=\frac{1}{(2\pi x)^{r/2}\sqrt{\det A}}
+ \int_{\mathbb R^r} e^{-v^\top Dv/(2x)}
+ \prod_i (e^{u_i-xB_i+iv_i};e^{-x})_\infty^{-1}\,dv .
+\]
+Expand the inverse products and take the Gaussian Fourier transform to verify
+the formula. Shift the contour by $iAt$, $t=-\log y$. For small $h$ the
+product arguments stay inside the unit disk throughout the shift. On the
+shifted contour their leading arguments at zero displacement are $1-y_i=h$.
+The real part of the leading dilogarithm is maximal there by its positive
+Taylor coefficients, and the Gaussian gives strict localization.
+At fixed order all nonlinear phase derivatives and positive-order
+log-product coefficients tend to zero with $h$. Only the normalized Gaussian
+remains, so the Fourier-saddle coefficients tend to $0$ as $h\downarrow 0$.
+By uniqueness of Poincar\'e $x\to 0^+$ asymptotic expansions of $F_{A,\mathbf{B}}(e^{\mathbf{u}};x)$ at each fixed $y_i=1-h\in(0,1)$, these Fourier-saddle coefficients coincide identically with the sum-saddle coefficients $S_k(1-h;A,\mathbf{B})$, whence $S_k(1-h;A,\mathbf{B})\to 0$ for every $k\ge 1$.
+These two coefficientwise limits give
+\eqref{eq:duality-s1} and~\eqref{eq:duality-sk}. The contractions at $k\ge1$
+are rational in $A,B,y$: phase derivatives of order at least three and amplitude
+derivatives of positive order have rational polylogarithm factors. Extension
+from the open real domain gives the formal result wherever defined.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$r$ & Asymmetric Non-Modular Test $(A=A^{\!\top},\mathbf{B},\mathbf{y})$ & $k=1$ Err & $k=2$ ($+1$) & $k=3$ ($-1$) & $k=4$ ($+1$) \\
+\midrule
+$1$ & $A=3,\; B=\frac{1}{5},\; y=0.37$ ($k=5$: $8.14\times 10^{-49}$) & $6.22\times 10^{-60}$ & $5.69\times 10^{-56}$ & $1.72\times 10^{-54}$ & $4.15\times 10^{-52}$ \\
+$2$ & $\left(\begin{smallmatrix}3&0.7\\0.7&2.2\end{smallmatrix}\right),\;\mathbf{B}=(0.3,-0.4),\;\mathbf{y}=(0.31,0.64)$ & $2.49\times 10^{-60}$ & $5.15\times 10^{-56}$ & $7.10\times 10^{-54}$ & $1.52\times 10^{-52}$ \\
+$3$ & Generic $3\times 3$ symmetric ($A_{13}=-0.3$) & $5.48\times 10^{-59}$ & $4.28\times 10^{-56}$ & $4.52\times 10^{-55}$ & --- \\
+$4$ & Generic $4\times 4$ symmetric ($A_{13}=-0.2, A_{24}=-0.4$) & $4.73\times 10^{-59}$ & $2.05\times 10^{-55}$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\caption{High-precision (58-digit) Wick-expansion verification of Theorem~\ref{thm:all-rank-duality} off modularity across ranks $r=1,2,3,4$. In rank~$1$, the identity is also verified symbolically in $\mathbb{Q}(y,A,B)$ for $k=1,2$ and numerically to $6.74\times 10^{-49}$ through $k=12$.}
+\label{tab:all-rank}
+\end{table}
+
+\section{The two-loop sign law and shifted exceptions}
+
+In rank~$1$, solving the WKB recurrence symbolically in $\mathbb{Q}(y,A)$ at $B=0$ yields exact rational loop functions with zero logarithms:
+\begin{align}
+S_1(y;\,A,0) &\;=\; \frac{(y-1)\big(A^3 y^2 - A^3 + 3A^2 y - 3A y^2 - 3A y + 2 y^2\big)}{24(Ay - A - y)^3}, \\
+S_2(y;\,A,0) &\;=\; \frac{Ay(A-1)(y-1)}{48(Ay - A - y)^6}\Big[4(A-1)^2(A+1)y^3 \notag\\
+&\qquad\qquad - (6A^3-15A^2+3A+6)y^2 - (10A^2-8A)y + (2A^3-A^2)\Big]. \label{eq:s2-univ}
+\end{align}
+
+\begin{theorem}[Unshifted sign law and shifts at three fixed slopes]\label{thm:rank1-class}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Unshifted locus ($B=0$, all real $A>0$):} Let $y_*(A)\in(0,1)$ be the unique positive solution of $1-y = y^A$ ($a=1$). Then $S_2(y_*(A);A,0)$ is strictly negative on $(0,\frac{1}{2})\cup(2,\infty)$, strictly positive on $(\frac{1}{2},1)\cup(1,2)$, and vanishes \emph{if and only if} $A\in\{\frac{1}{2}, 1, 2\}$. Moreover, for $A=3,4$, $\gcd(\operatorname{num} S_2(y;A,0), \operatorname{num} S_3(y;A,0)) = y(y-1)$ has no root in $(0,1)$.
+\item \textbf{Complete algebraic $B$-closure at $A\in\{\frac{1}{2},1,2\}$:} Viewing $S_2(y_*(A);A,B)$ (cubic in $B$) and $S_3(y_*(A);A,B)$ (quartic in $B$) as polynomials over $\mathbb{C}[B]$, their exact set of common complex roots is strictly Zagier's seven modular pairs:
+\begin{itemize}
+\item $A=1$: $B\in\{-\frac{1}{2}, 0, +\frac{1}{2}\}$ (all three roots of $S_2=0$), giving $S_1 = \frac{1}{24}, -\frac{1}{48}, \frac{1}{24}$;
+\item $A=2$: $B\in\{0, 1\}$ (the third root $B=\frac{1}{2}-\frac{3\sqrt{5}}{5}$ of $S_2=0$ has $S_3\neq 0$), giving $S_1 = -\frac{1}{60}, \frac{11}{60}$;
+\item $A=\frac{1}{2}$: $B\in\{0, +\frac{1}{2}\}$ (the third root $B=\frac{1}{4}-\frac{3\sqrt{5}}{10}$ fails $S_3=0$), giving $S_1 = -\frac{1}{40}, \frac{1}{40}$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $P(A,y)$ for the bracket in~\eqref{eq:s2-univ}. By reflection restrict
+to $0<y\le1/2$, where $A(y)=\log(1-y)/\log y$ increases from zero to one.
+For $y\le1/32$ put $z=A/y$. Then
+$0<z\le[(1-y)\log(1/y)]^{-1}<1/3$. Expanding $P(yz,y)/y^2$ gives the upper bound
+\[
+ 4y^4z^3+15y^2z^2+y(2z^3+4)+8z-6<0 .
+\]
+On the remaining interval, 128-bit outward-rounded arithmetic certifies the
+following signs on closed cells. A prime denotes the total derivative along $A(y)$.
+\[
+\begin{array}{c|cccc}
+64y &[2,24]&[24,25]&[25,31]&[31,32]\\ \hline
+\text{certified}&P<0&P'>0&P>0&P'<0\\
+\text{number of enclosures}&150&10&608&32
+\end{array}
+\]
+The certificate bisects each cell until the indicated enclosure excludes zero,
+using $A'=(-1/(1-y)-A/y)/\log y$ and Horner evaluation.
+Substitution at $A=1/2,1$ gives the two roots $(3-\sqrt5)/2$ and $1/2$
+in the monotonicity intervals. This proves the sign law (independently confirmed in both 128-bit outward-rounded ball arithmetic and 40-digit interval arithmetic).
+
+For $A=3$ and $A=4$ at $B=0$, exact symbolic Wick contraction yields the reduced rational functions
+\begin{align*}
+S_2(y;3,0) &= \frac{y(y-1)(64y^3 - 42y^2 - 66y + 45)}{8(2y-3)^6}, \\
+S_3(y;3,0) &= \frac{y(y-1)}{5760(2y-3)^9}\Bigl(65024y^6 + 638720y^5 - 1309056y^4 - 71424y^3 \\
+&\qquad\qquad\qquad\quad + 1288494y^2 - 677970y + 66339\Bigr), \\
+S_2(y;4,0) &= \frac{y(y-1)(90y^3 - 81y^2 - 64y + 56)}{2(3y-4)^6}, \\
+S_3(y;4,0) &= \frac{y(y-1)}{720(3y-4)^9}\Bigl(96957y^6 + 959364y^5 - 2321514y^4 + 629568y^3 \\
+&\qquad\qquad\qquad\quad + 1578144y^2 - 1110464y + 168064\Bigr).
+\end{align*}
+In both cases the cubic and sextic factors in the numerators are coprime in $\mathbb{Q}[y]$; hence $\gcd(\operatorname{num} S_2(y;A,0),\allowbreak\,\operatorname{num} S_3(y;A,0)) = y(y-1)$ has no root in $(0,1)$.
+
+For the three fixed slopes in part~(2), exact evaluation at $y_*(A)$ gives the factored polynomials in $\mathbb{C}[B]$:
+\begin{align*}
+A=1:\quad S_2\!\left(\tfrac{1}{2};1,B\right) &= -\frac{B(2B-1)(2B+1)}{96}, \qquad S_3\!\left(\tfrac{1}{2};1,B\right) \equiv 0, \\
+A=2:\quad S_2(y_*(2);2,B) &= -\frac{\sqrt{5}}{150}\,B(B-1)\!\left(B - \frac{1}{2} + \frac{3\sqrt{5}}{5}\right), \\
+S_3(y_*(2);2,B) &= -\frac{\sqrt{5}}{3000}\,B(B-1)\!\left(B^2 + \Bigl(\frac{12\sqrt{5}}{5}-1\Bigr)B + 6 - \frac{6\sqrt{5}}{5}\right), \\
+A=\tfrac{1}{2}:\quad S_2\!\left(y_*(\tfrac{1}{2});\tfrac{1}{2},B\right) &= -\frac{4\sqrt{5}}{75}\,B\!\left(B-\frac{1}{2}\right)\!\left(B - \frac{1}{4} + \frac{3\sqrt{5}}{10}\right), \\
+S_3\!\left(y_*(\tfrac{1}{2});\tfrac{1}{2},B\right) &= \frac{2\sqrt{5}}{375}\,B\!\left(B-\frac{1}{2}\right)\!\left(B^2 + \Bigl(\frac{6\sqrt{5}}{5}-\frac{1}{2}\Bigr)B + \frac{3}{2} - \frac{3\sqrt{5}}{10}\right).
+\end{align*}
+(At $A=1$, $S_3\equiv 0$ also follows immediately from self-duality in Theorem~\ref{thm:all-rank-duality}, since $A^{-1}=1$ and $1-y_*=y_*=\frac{1}{2}$.)
+Evaluating $S_3$ at the extraneous third root of $S_2=0$ yields $S_3 = -\frac{217\sqrt{5}}{1200000}\neq 0$ for $A=2$ ($B=\frac{1}{2}-\frac{3\sqrt{5}}{5}$) and, by Theorem~\ref{thm:all-rank-duality}, $S_3 = +\frac{217\sqrt{5}}{1200000}\neq 0$ for $A=\frac{1}{2}$ ($B=\frac{1}{4}-\frac{3\sqrt{5}}{10}$). This exhausts all common complex zeros in $\mathbb{C}[B]$.
+\end{proof}
+
+\begin{proposition}[An extra common zero at a real shift]
+At $a=1$ there is a real pair $A=0.13387173681676\ldots$,
+$B=-0.39705322167546\ldots$ with $S_2=S_3=0$ and
+$0.01752734<S_4<0.01752736$. Its reflected pair at $(1/A,B/A)$ has the
+same fourth coefficient.
+\end{proposition}
+\begin{proof}
+With $X=y/(1-y)$ the Gaussian variance is $V=(A+X)^{-1}$. Compute
+successive polylogarithm derivatives by applying $X(1+X)\partial_X$ to $X$.
+Expand the local exponent in $\sqrt{x}$ through degree eight, take Gaussian
+expectations using $\mathbb E w^{2j}=(2j-1)!!V^j$, and take the formal
+logarithm. The coefficients are rational polynomials in $V,X,B$.
+Let $f(y,B)=(S_2,S_3)$ with $A=A(y)$. For a closed square of radius
+$R=2^{-65}$ about a dyadic center $v$ near
+$(0.1960035345451844471,-0.3970532216754663690)$, the certificate computes
+a dyadic preconditioner $M$. With $J$ an enclosure of $f'$ on the square,
+it checks
+\[
+ \|I_2-MJ\|_\infty<1/2,\qquad
+ |(Mf(v))_i|+R\sum_j|(I_2-MJ)_{ij}|<R.
+\]
+The contraction $z\mapsto z-Mf(z)$ has a unique fixed point in the square
+and $M$ is nonsingular. Evaluation of $S_4$ throughout the enclosure gives the stated bounds (verified independently in 192-bit outward-rounded ball arithmetic and in 70-digit multi-precision arithmetic, where $S_4 = 0.017527349797\ldots$).
+The resultant thus has extra real zeros. Rationality of these parameters
+is undetermined.
+\end{proof}
+
+\section{Complex-Instanton Collision on Ramanujan's Third Notebook, p.~365}
+
+At $A=1$, Ramanujan's deformed sum $F_1(a;x) = \sum_{n\ge 0} a^n q^{n^2/2}/(q;q)_n = (-a q^{1/2};q)_\infty$ is a closed infinite product whose exact Poisson-summation transseries at $a>0$ contains complex instantons $S_m(a) = 2\pi((2m+1)\pi \pm i\log a)$ (numerically verified to $1.02\times 10^{-56}$ at $a=1$ and $1.18\times 10^{-36}$ at $a=2$).
+
+At $A=2$ (deformed Rogers--Ramanujan), setting $a = b(1+b)$ ($b>0$), the saddle equation $a z^2 + z - 1 = 0$ factorizes as $((b+1)z-1)(bz+1)=0$, giving two saddles $z_1 = \frac{1}{1+b}\in(0,1)$ and $z_2 = -\frac{1}{b}<0$ (equivalently $b_2 = -(1+b)$).
+
+\begin{theorem}[Exact Complex-Instanton Collision Law for $A=2$]\label{thm:instanton-collision}
+For all $a=b(1+b)>0$, the action gap between the primary saddle $b_1=b$ and the analytically continued conjugate branches of the secondary saddle $b_2=-(1+b)$ is
+\begin{equation}\label{eq:delta-s}
+\Delta S_\pm(a) \;=\; \left[\frac{1}{2}\log^2(1+b) - \operatorname{Li}_2(-b)\right]
+- \left[\frac{1}{2}(\log b \mp i\pi)^2 - \operatorname{Li}_2(1+b\pm i0^+)\right].
+\end{equation}
+By Euler's reflection formula on $1+b>1$, its imaginary part collapses identically to
+\[
+\operatorname{Im}\,\Delta S_\pm(a) \;=\; \pm\pi\big(\log b + \log(1+b)\big) \;=\; \pm\pi\log a,
+\]
+and at the modular point $a=1$ ($b=\phi^{-1}$), the two complex-conjugate instantons collide head-on on the real axis ($\pi\log 1 = 0$) at the exact Rogers--Ramanujan modular dual action
+\[
+\Delta S_\pm(1) \;=\; \frac{\pi^2}{15} - \left(-\frac{11\pi^2}{15}\right) \;=\; \frac{4\pi^2}{5} \;=\; 7.8956835208714869\dots
+\]
+\end{theorem}
+
+Every symbolic loop polynomial $S_k(b)$ ($k=2,\dots,6$) is divisible by $a(a-1)=b(b+1)(b^2+b-1)$ with denominator $(2b+1)^{3k}$; at $a=1$ the Rogers--Ramanujan modular transformation gives vanishing of the higher loops. Equality of action values alone does not determine the Stokes multipliers. The surviving first derivative $S_k'(1)$ extracts $\Delta S_\pm(1)=4\pi^2/5$ via 30-loop Darboux asymptotics to relative error $2.74\times 10^{-8}$ (and matches~\eqref{eq:delta-s} to $3.1\%$--$3.7\%$ across $a\in\{0.4,0.7,1.5,2.0,3.0\}$).
+
+\section{Rank-2 Modular Atlas and Self-Duality of Zagier's Continuous Family}
+
+Applying a 58-digit Wick perturbation expansion to rank-$2$ Nahm sums reveals two sharp phenomena:
+\begin{enumerate}
+\item \textbf{Infinite 1-parameter family $A(\alpha)=\begin{pmatrix}\alpha & 1-\alpha \\ 1-\alpha & \alpha\end{pmatrix}$ ($\alpha>\frac{1}{2}$):} Along the antisymmetric shift $\mathbf{B}=(b,-b)$, Euler's Durfee-square identity collapses the 2D sum to a 1D theta function divided by $(q;q)_\infty$, giving
+\[
+S_1 = -\frac{1}{24} + \frac{b^2}{2\alpha}, \qquad S_2 = S_3 = \cdots = 0,
+\]
+and Theorem~\ref{thm:all-rank-duality} maps this entire infinite family onto itself via the M\"obius involution $\alpha \longleftrightarrow \frac{\alpha}{2\alpha - 1}$ and $b \longleftrightarrow \frac{b}{2\alpha - 1}$ (verified to $<10^{-50}$ across four rational $(\alpha,b)$ pairs).
+\item \textbf{Exceptional rank-$2$ modular atlas:} All $20$ tested modular triples from Zagier's Table~2 and Vlasenko--Zwegers~\cite{VlasenkoZwegers2011} --- covering $A_2$ Cartan, $T_2$, Andrews--Gordon mod~7 $\left(\begin{smallmatrix}4&2\\2&2\end{smallmatrix}\right)$, $\left(\begin{smallmatrix}4&1\\1&1\end{smallmatrix}\right)$, VZ1 $\left(\begin{smallmatrix}3/2&1/2\\1/2&3/2\end{smallmatrix}\right)$, VZ2 $\left(\begin{smallmatrix}4/3&2/3\\2/3&4/3\end{smallmatrix}\right)$, and every exact dual $A^{-1}$ --- satisfy $|S_1 - C|\le 2.4\times 10^{-56}$, $|S_2|\le 1.9\times 10^{-55}$, and $|S_3|\le 4.9\times 10^{-54}$, while non-modular shifts in the control group yield $|S_2|\ge 1.74\times 10^{-4}$ ($>10^{50}\times$ separation).
+\end{enumerate}
+
+\paragraph{Two exact controls.}
+For $A=\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$ and
+$B=(6/7,-1/2)$ the saddle is $(1/2,1/2)$. In the coordinates
+$w_1=u+v,\ w_2=u-v$, the independent Gaussian variances of $u,v$ are
+$1/4,1/8$. Exact contraction gives $S_2=0$, $S_3=-3705/39337984$.
+For $A=I_2$, $B=(4/7,3/14)$, Euler's product gives
+$S_2=S_3=0$, $S_4=55/4302592$ by Bernoulli polynomial evaluation.
+Both examples are exact rational identities verified directly in $\mathbb{Q}$.
+
+\paragraph{AI-Assistance Disclosure.}
+AI-assisted symbolic checking, multi-precision interval verification, and LaTeX drafting were used during preparation; all mathematical proofs, exact rational identities, citations, and numerical outputs were independently verified by the author.
+
+\begin{thebibliography}{9}
+\bibitem{CGZ2023} F.~Calegari, S.~Garoufalidis, and D.~Zagier, \emph{Bloch groups, algebraic $K$-theory, units, and Nahm's conjecture}, \href{https://arxiv.org/abs/1712.04887}{Ann.\ Sci.\ \'Ec.\ Norm.\ Sup\'er.\ \textbf{56} (2023), no.~2, 383--426} (arXiv:1712.04887).
+\bibitem{CaoWang2024} Z.~Cao and L.~Wang, \emph{Some new modular rank three Nahm sums from a lift-dual operation}, \href{https://arxiv.org/abs/2412.15767}{arXiv:2412.15767} (2024).
+\bibitem{GZ} S.~Garoufalidis and D.~Zagier, \emph{Asymptotics of Nahm sums at roots of unity}, \href{https://arxiv.org/abs/1812.07690}{Ramanujan J.\ \textbf{55} (2021), 219--238} (arXiv:1812.07690).
+\bibitem{HB} C.~Hakimoglu-Brown, \emph{A complete symmetric rank-two modularity classification, obtained through a sharp uniform degree bound}, \href{https://arxiv.org/abs/2611.12868}{arXiv:2611.12868} (2026).
+\bibitem{RamanujanNB3}
+S.~Ramanujan, \emph{Notebooks of Srinivasa Ramanujan}, Vol.~II (Notebook~3, p.~365), Tata Institute of Fundamental Research, Bombay, 1957.
+\bibitem{VlasenkoZwegers2011}
+M.~Vlasenko and S.~Zwegers, ``Nahm's conjecture: asymptotic computations and counterexamples,'' \emph{Commun.\ Number Theory Phys.}\ \textbf{5} (2011), 617--642 (arXiv:1104.4008).
+\bibitem{Wang} L.~Wang, \emph{Counterexamples to Zagier's duality conjecture on Nahm sums}, \href{https://doi.org/10.1090/proc/17624}{Proc.\ Amer.\ Math.\ Soc.}, \href{https://arxiv.org/abs/2411.09701}{arXiv:2411.09701} (2024).
+\bibitem{Zagier2007}
+D.~Zagier, ``The Dilogarithm Function,'' in \emph{Frontiers in Number Theory, Physics, and Geometry~II}, Springer, 2007, pp.~3--65.
+\end{thebibliography}
+
+\end{document}
